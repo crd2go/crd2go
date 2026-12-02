@@ -10,6 +10,19 @@ updates:
     schedule:
       interval: "weekly"
       day: wednesday
+    labels:
+      - dependencies
+      - go
+    groups:
+      go-deps:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "k8s.io*"
+          - "sigs.k8s.io/controller-runtime"
+      kubernetes-deps:
+        patterns:
+          - "k8s.io*"
   - package-ecosystem: github-actions
     directory: "/"
     schedule:
