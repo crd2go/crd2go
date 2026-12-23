@@ -20,7 +20,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 
 	"github.com/crd2go/crd2go/internal/crd"
 	"github.com/crd2go/crd2go/internal/gotype"
@@ -36,7 +36,7 @@ func TestDictHookFn(t *testing.T) {
 		"not a dictionary type": {
 			crdType: &crd.CRDType{
 				Name: "NotADict",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIString,
 				},
 			},
@@ -45,9 +45,9 @@ func TestDictHookFn(t *testing.T) {
 		"dictionary with no specified value type": {
 			crdType: &crd.CRDType{
 				Name: "DictWithNoValueType",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type:                 crd.OpenAPIObject,
-					AdditionalProperties: &apiextensionsv1.JSONSchemaPropsOrBool{Allows: true},
+					AdditionalProperties: &v1.JSONSchemaPropsOrBool{Allows: true},
 				},
 			},
 			expectedType: &gotype.GoType{Name: gotype.MapKind, Kind: gotype.MapKind, Element: gotype.JSONType},
@@ -56,10 +56,10 @@ func TestDictHookFn(t *testing.T) {
 			hooks: []crd.OpenAPI2GoHook{},
 			crdType: &crd.CRDType{
 				Name: "DictWithValueType",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIObject,
-					AdditionalProperties: &apiextensionsv1.JSONSchemaPropsOrBool{
-						Schema: &apiextensionsv1.JSONSchemaProps{
+					AdditionalProperties: &v1.JSONSchemaPropsOrBool{
+						Schema: &v1.JSONSchemaProps{
 							Type: crd.OpenAPIString,
 						},
 					},
@@ -73,10 +73,10 @@ func TestDictHookFn(t *testing.T) {
 			},
 			crdType: &crd.CRDType{
 				Name: "DictWithValueType",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIObject,
-					AdditionalProperties: &apiextensionsv1.JSONSchemaPropsOrBool{
-						Schema: &apiextensionsv1.JSONSchemaProps{
+					AdditionalProperties: &v1.JSONSchemaPropsOrBool{
+						Schema: &v1.JSONSchemaProps{
 							Type: crd.OpenAPIString,
 						},
 					},

@@ -20,7 +20,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 
 	"github.com/crd2go/crd2go/internal/crd"
 	"github.com/crd2go/crd2go/internal/gotype"
@@ -37,7 +37,7 @@ func TestArrayHookFn(t *testing.T) {
 			hooks: []crd.OpenAPI2GoHook{},
 			crdType: &crd.CRDType{
 				Name: "NotAnArray",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIString,
 				},
 			},
@@ -47,7 +47,7 @@ func TestArrayHookFn(t *testing.T) {
 			hooks: []crd.OpenAPI2GoHook{},
 			crdType: &crd.CRDType{
 				Name: "ArrayWithNoItems",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIArray,
 				},
 			},
@@ -57,9 +57,9 @@ func TestArrayHookFn(t *testing.T) {
 			hooks: []crd.OpenAPI2GoHook{},
 			crdType: &crd.CRDType{
 				Name: "ArrayWithNoItemsSchema",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type:  crd.OpenAPIArray,
-					Items: &apiextensionsv1.JSONSchemaPropsOrArray{},
+					Items: &v1.JSONSchemaPropsOrArray{},
 				},
 			},
 			expectedErr: fmt.Errorf("array ArrayWithNoItemsSchema has no items schema"),
@@ -68,10 +68,10 @@ func TestArrayHookFn(t *testing.T) {
 			hooks: []crd.OpenAPI2GoHook{},
 			crdType: &crd.CRDType{
 				Name: "ArrayWithInvalidElementType",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIArray,
-					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
-						Schema: &apiextensionsv1.JSONSchemaProps{
+					Items: &v1.JSONSchemaPropsOrArray{
+						Schema: &v1.JSONSchemaProps{
 							Type: crd.OpenAPIString,
 						},
 					},
@@ -89,10 +89,10 @@ func TestArrayHookFn(t *testing.T) {
 			},
 			crdType: &crd.CRDType{
 				Name: "Array",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIArray,
-					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
-						Schema: &apiextensionsv1.JSONSchemaProps{
+					Items: &v1.JSONSchemaPropsOrArray{
+						Schema: &v1.JSONSchemaProps{
 							Type: crd.OpenAPIObject,
 						},
 					},
@@ -108,10 +108,10 @@ func TestArrayHookFn(t *testing.T) {
 			},
 			crdType: &crd.CRDType{
 				Name: "ArrayOfStrings",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIArray,
-					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
-						Schema: &apiextensionsv1.JSONSchemaProps{
+					Items: &v1.JSONSchemaPropsOrArray{
+						Schema: &v1.JSONSchemaProps{
 							Type: crd.OpenAPIString,
 						},
 					},

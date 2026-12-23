@@ -18,17 +18,17 @@ package crd
 import (
 	"fmt"
 
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 )
 
 type VersionedCRD struct {
 	// Spec    *apiextensionsv1.CustomResourceDefinitionSpec
 	Kind    string
-	Version *apiextensionsv1.CustomResourceDefinitionVersion
+	Version *v1.CustomResourceDefinitionVersion
 }
 
-func NewVersionedCRD(spec *apiextensionsv1.CustomResourceDefinitionSpec,
-	version *apiextensionsv1.CustomResourceDefinitionVersion) *VersionedCRD {
+func NewVersionedCRD(spec *v1.CustomResourceDefinitionSpec,
+	version *v1.CustomResourceDefinitionVersion) *VersionedCRD {
 	return &VersionedCRD{
 		Kind:    spec.Names.Kind,
 		Version: version,
@@ -44,7 +44,7 @@ func (versionedCRD *VersionedCRD) StatusTypename() string {
 }
 
 // SelectVersion returns the version from the CRD spec that matches the given version string
-func SelectVersion(spec *apiextensionsv1.CustomResourceDefinitionSpec, version string) *VersionedCRD {
+func SelectVersion(spec *v1.CustomResourceDefinitionSpec, version string) *VersionedCRD {
 	if len(spec.Versions) == 0 {
 		return nil
 	}

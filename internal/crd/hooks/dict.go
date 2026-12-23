@@ -18,7 +18,7 @@ package hooks
 import (
 	"fmt"
 
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 
 	"github.com/crd2go/crd2go/internal/crd"
 	"github.com/crd2go/crd2go/internal/gotype"
@@ -55,6 +55,6 @@ func fromOpenAPIDict(td *gotype.TypeDict, hooks []crd.OpenAPI2GoHook, crdType *c
 	return &gotype.GoType{Name: gotype.MapKind, Kind: gotype.MapKind, Element: elemType}, nil
 }
 
-func isDict(schema *apiextensionsv1.JSONSchemaProps) bool {
+func isDict(schema *v1.JSONSchemaProps) bool {
 	return schema.AdditionalProperties != nil
 }

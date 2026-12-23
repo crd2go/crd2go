@@ -20,7 +20,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 
 	"github.com/crd2go/crd2go/internal/crd"
 	"github.com/crd2go/crd2go/internal/gotype"
@@ -35,7 +35,7 @@ func TestDatetimeHookFn(t *testing.T) {
 		"not a datetime string type": {
 			crdType: &crd.CRDType{
 				Name: "NotADatetime",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIString,
 				},
 			},
@@ -44,7 +44,7 @@ func TestDatetimeHookFn(t *testing.T) {
 		"string type with format date-time": {
 			crdType: &crd.CRDType{
 				Name: "DatetimeString",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type:   crd.OpenAPIString,
 					Format: "date-time",
 				},
