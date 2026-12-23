@@ -23,8 +23,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
-	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 )
 
 func TestParseCRD(t *testing.T) {
@@ -32,7 +31,7 @@ func TestParseCRD(t *testing.T) {
 
 	tests := map[string]struct {
 		scanner     *bufio.Scanner
-		expectedCrd *apiextensionsv1.CustomResourceDefinition
+		expectedCrd *v1.CustomResourceDefinition
 		expectedErr error
 	}{
 		"valid CRD": {
@@ -96,33 +95,31 @@ spec:
 `
 }
 
-func validCRDObject(t *testing.T) *apiextensionsv1.CustomResourceDefinition {
+func validCRDObject(t *testing.T) *v1.CustomResourceDefinition {
 	t.Helper()
 
-	return &apiextensionsv1.CustomResourceDefinition{
-		ObjectMeta: metav1.ObjectMeta{
-			Name: "tests.example.com",
-		},
-		Spec: apiextensionsv1.CustomResourceDefinitionSpec{
+	return &v1.CustomResourceDefinition{
+		Name: "tests.example.com",
+		Spec: v1.CustomResourceDefinitionSpec{
 			Group: "example.com",
-			Names: apiextensionsv1.CustomResourceDefinitionNames{
+			Names: v1.CustomResourceDefinitionNames{
 				Kind:     "Test",
 				Plural:   "tests",
 				Singular: "test",
 			},
 			Scope: "Namespaced",
-			Versions: []apiextensionsv1.CustomResourceDefinitionVersion{
+			Versions: []v1.CustomResourceDefinitionVersion{
 				{
 					Name:    "v1",
 					Served:  true,
 					Storage: true,
-					Schema: &apiextensionsv1.CustomResourceValidation{
-						OpenAPIV3Schema: &apiextensionsv1.JSONSchemaProps{
+					Schema: &v1.CustomResourceValidation{
+						OpenAPIV3Schema: &v1.JSONSchemaProps{
 							Type: "object",
-							Properties: map[string]apiextensionsv1.JSONSchemaProps{
+							Properties: map[string]v1.JSONSchemaProps{
 								"spec": {
 									Type: "object",
-									Properties: map[string]apiextensionsv1.JSONSchemaProps{
+									Properties: map[string]v1.JSONSchemaProps{
 										"field1": {
 											Type: "string",
 										},

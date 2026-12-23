@@ -20,7 +20,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 
 	"github.com/crd2go/crd2go/internal/crd"
 	"github.com/crd2go/crd2go/internal/gotype"
@@ -42,7 +42,7 @@ func TestStructHookFn(t *testing.T) {
 		"not an object type": {
 			crdType: &crd.CRDType{
 				Name: "NotAnObject",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIString,
 				},
 			},
@@ -51,9 +51,9 @@ func TestStructHookFn(t *testing.T) {
 		"object type with unspported properties": {
 			crdType: &crd.CRDType{
 				Name: "ObjectWithUnsupportedProperties",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type:       crd.OpenAPIObject,
-					Properties: map[string]apiextensionsv1.JSONSchemaProps{"prop": {Type: crd.OpenAPIString}},
+					Properties: map[string]v1.JSONSchemaProps{"prop": {Type: crd.OpenAPIString}},
 				},
 			},
 			expectedError: fmt.Errorf("failed to parse prop type: %w", fmt.Errorf("unsupported Open API type \"prop\"")),
@@ -64,13 +64,13 @@ func TestStructHookFn(t *testing.T) {
 			},
 			crdType: &crd.CRDType{
 				Name: "Object",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIObject,
-					Properties: map[string]apiextensionsv1.JSONSchemaProps{
+					Properties: map[string]v1.JSONSchemaProps{
 						"Array": {
 							Type: crd.OpenAPIArray,
-							Items: &apiextensionsv1.JSONSchemaPropsOrArray{
-								Schema: &apiextensionsv1.JSONSchemaProps{Type: crd.OpenAPIObject},
+							Items: &v1.JSONSchemaPropsOrArray{
+								Schema: &v1.JSONSchemaProps{Type: crd.OpenAPIObject},
 							},
 						},
 					},
@@ -89,7 +89,7 @@ func TestStructHookFn(t *testing.T) {
 		"object type with no properties": {
 			crdType: &crd.CRDType{
 				Name: "EmptyObject",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIObject,
 				},
 			},
@@ -101,9 +101,9 @@ func TestStructHookFn(t *testing.T) {
 			},
 			crdType: &crd.CRDType{
 				Name: "ObjectWithProperties",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIObject,
-					Properties: map[string]apiextensionsv1.JSONSchemaProps{
+					Properties: map[string]v1.JSONSchemaProps{
 						"prop": {Type: crd.OpenAPIString},
 					},
 				},

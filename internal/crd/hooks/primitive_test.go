@@ -20,7 +20,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 
 	"github.com/crd2go/crd2go/internal/crd"
 	"github.com/crd2go/crd2go/internal/gotype"
@@ -35,7 +35,7 @@ func TestPrimitiveHookFn(t *testing.T) {
 		"not a primitive type": {
 			crdType: &crd.CRDType{
 				Name: "NotAPrimitive",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIArray,
 				},
 			},
@@ -44,7 +44,7 @@ func TestPrimitiveHookFn(t *testing.T) {
 		"string type": {
 			crdType: &crd.CRDType{
 				Name: "StringType",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIString,
 				},
 			},
@@ -53,7 +53,7 @@ func TestPrimitiveHookFn(t *testing.T) {
 		"integer type": {
 			crdType: &crd.CRDType{
 				Name: "IntegerType",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIInteger,
 				},
 			},
@@ -62,7 +62,7 @@ func TestPrimitiveHookFn(t *testing.T) {
 		"number type": {
 			crdType: &crd.CRDType{
 				Name: "NumberType",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPINumber,
 				},
 			},
@@ -71,7 +71,7 @@ func TestPrimitiveHookFn(t *testing.T) {
 		"boolean type": {
 			crdType: &crd.CRDType{
 				Name: "BooleanType",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIBoolean,
 				},
 			},

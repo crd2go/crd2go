@@ -18,9 +18,10 @@ package crd
 import (
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 
 	"github.com/crd2go/crd2go/internal/gotype"
 )
@@ -48,7 +49,7 @@ type OpenAPI2GoHook func(td *gotype.TypeDict, hooks []OpenAPI2GoHook, crdType *C
 type CRDType struct {
 	Name    string
 	Parents []string
-	Schema  *apiextensionsv1.JSONSchemaProps
+	Schema  *v1.JSONSchemaProps
 }
 
 // FromOpenAPIType converts an OpenAPI schema to a GoType
@@ -89,10 +90,5 @@ func IsDateTimeFormat(crdType *CRDType) bool {
 }
 
 func matchesAny(s string, options ...string) bool {
-	for _, opt := range options {
-		if s == opt {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(options, s)
 }

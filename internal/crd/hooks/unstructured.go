@@ -18,7 +18,7 @@ package hooks
 import (
 	"fmt"
 
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 
 	"github.com/crd2go/crd2go/internal/crd"
 	"github.com/crd2go/crd2go/internal/gotype"
@@ -38,6 +38,6 @@ func UnstructuredHookFn(_ *gotype.TypeDict, _ []crd.OpenAPI2GoHook, crdType *crd
 	return gotype.JSONType, nil
 }
 
-func isUnstructured(schema *apiextensionsv1.JSONSchemaProps) bool {
+func isUnstructured(schema *v1.JSONSchemaProps) bool {
 	return len(schema.Properties) == 0 && schema.XPreserveUnknownFields != nil && *schema.XPreserveUnknownFields
 }

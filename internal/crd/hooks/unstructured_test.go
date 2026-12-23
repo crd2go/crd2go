@@ -20,7 +20,7 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 
 	"github.com/crd2go/crd2go/internal/crd"
 	"github.com/crd2go/crd2go/internal/gotype"
@@ -38,7 +38,7 @@ func TestUnstructuredHookFn(t *testing.T) {
 		"not an unstructured type": {
 			crdType: &crd.CRDType{
 				Name: "NotAnUnstructured",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIString,
 				},
 			},
@@ -47,9 +47,9 @@ func TestUnstructuredHookFn(t *testing.T) {
 		"object type but not unstructured (has properties)": {
 			crdType: &crd.CRDType{
 				Name: "ObjectButNotUnstructured",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIObject,
-					Properties: map[string]apiextensionsv1.JSONSchemaProps{
+					Properties: map[string]v1.JSONSchemaProps{
 						"prop1": {Type: crd.OpenAPIString},
 					},
 					XPreserveUnknownFields: &trueVal,
@@ -60,7 +60,7 @@ func TestUnstructuredHookFn(t *testing.T) {
 		"object type but not unstructured (x-preserve-unknown-fields is false)": {
 			crdType: &crd.CRDType{
 				Name: "ObjectButNotUnstructured",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type:                   crd.OpenAPIObject,
 					XPreserveUnknownFields: &falseVal,
 				},
@@ -70,7 +70,7 @@ func TestUnstructuredHookFn(t *testing.T) {
 		"object type but not unstructured (x-preserve-unknown-fields is nil)": {
 			crdType: &crd.CRDType{
 				Name: "ObjectButNotUnstructured",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type: crd.OpenAPIObject,
 				},
 			},
@@ -79,7 +79,7 @@ func TestUnstructuredHookFn(t *testing.T) {
 		"valid unstructured type": {
 			crdType: &crd.CRDType{
 				Name: "ValidUnstructured",
-				Schema: &apiextensionsv1.JSONSchemaProps{
+				Schema: &v1.JSONSchemaProps{
 					Type:                   crd.OpenAPIObject,
 					XPreserveUnknownFields: &trueVal,
 				},

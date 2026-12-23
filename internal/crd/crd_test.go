@@ -21,7 +21,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 
 	"github.com/crd2go/crd2go/internal/crd"
 	"github.com/crd2go/crd2go/internal/crd/hooks"
@@ -157,23 +157,23 @@ func TestBuildOpenAPIType(t *testing.T) {
 	crdRootType := &crd.CRDType{
 		Name:    "RootType",
 		Parents: []string{},
-		Schema: &apiextensionsv1.JSONSchemaProps{
+		Schema: &v1.JSONSchemaProps{
 			Type: "object",
-			Properties: map[string]apiextensionsv1.JSONSchemaProps{
+			Properties: map[string]v1.JSONSchemaProps{
 				"arrayOfStrings": {
 					Type: "array",
-					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
-						Schema: &apiextensionsv1.JSONSchemaProps{
+					Items: &v1.JSONSchemaPropsOrArray{
+						Schema: &v1.JSONSchemaProps{
 							Type: "string",
 						},
 					},
 				},
 				"arrayOfObjects": {
 					Type: "array",
-					Items: &apiextensionsv1.JSONSchemaPropsOrArray{
-						Schema: &apiextensionsv1.JSONSchemaProps{
+					Items: &v1.JSONSchemaPropsOrArray{
+						Schema: &v1.JSONSchemaProps{
 							Type: "object",
-							Properties: map[string]apiextensionsv1.JSONSchemaProps{
+							Properties: map[string]v1.JSONSchemaProps{
 								"key":   {Type: "string"},
 								"value": {Type: "integer"},
 							},
@@ -182,20 +182,20 @@ func TestBuildOpenAPIType(t *testing.T) {
 				},
 				"randomObject": {
 					Type: "object",
-					Properties: map[string]apiextensionsv1.JSONSchemaProps{
+					Properties: map[string]v1.JSONSchemaProps{
 						"field1": {Type: "string"},
 						"field2": {Type: "number"},
 					},
 				},
 				"localReference": {
 					Type: "object",
-					Properties: map[string]apiextensionsv1.JSONSchemaProps{
+					Properties: map[string]v1.JSONSchemaProps{
 						"name": {Type: "string"},
 					},
 				},
 				"crossReference": {
 					Type: "object",
-					Properties: map[string]apiextensionsv1.JSONSchemaProps{
+					Properties: map[string]v1.JSONSchemaProps{
 						"name":      {Type: "string"},
 						"namespace": {Type: "string"},
 					},
@@ -242,7 +242,7 @@ func TestBuiltInFormat2Type(t *testing.T) {
 	crdTimeType := &crd.CRDType{
 		Name:    "time",
 		Parents: []string{},
-		Schema: &apiextensionsv1.JSONSchemaProps{
+		Schema: &v1.JSONSchemaProps{
 			Type:   "string",
 			Format: "date-time",
 		},
@@ -280,11 +280,9 @@ func TestConditionsMatch(t *testing.T) {
 				},
 				[]*gotype.GoType{
 					gotype.NewAutoImportType(&config.ImportedTypeConfig{
-						Name: "Condition",
-						ImportInfo: config.ImportInfo{
-							Alias: "metav1",
-							Path:  "k8s.io/apimachinery/pkg/apis/meta/v1",
-						},
+						Name:  "Condition",
+						Alias: "metav1",
+						Path:  "k8s.io/apimachinery/pkg/apis/meta/v1",
 					}),
 				},
 			),
@@ -407,11 +405,11 @@ func TestConditionsMatch(t *testing.T) {
 }
 
 func CrossReference() *gotype.GoType {
-	return gotype.MustTypeFrom(reflect.TypeOf(k8s.Reference{}))
+	return gotype.MustTypeFrom(reflect.TypeFor[k8s.Reference]())
 }
 
 func LocalReference() *gotype.GoType {
-	return gotype.MustTypeFrom(reflect.TypeOf(k8s.LocalReference{}))
+	return gotype.MustTypeFrom(reflect.TypeFor[k8s.LocalReference]())
 }
 
 func TestKind2Filename(t *testing.T) {

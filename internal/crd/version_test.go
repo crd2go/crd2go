@@ -19,31 +19,31 @@ import (
 	"testing"
 
 	"github.com/stretchr/testify/assert"
-	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 )
 
 func TestSelectVersion(t *testing.T) {
 	tests := map[string]struct {
-		spec            *apiextensionsv1.CustomResourceDefinitionSpec
+		spec            *v1.CustomResourceDefinitionSpec
 		version         string
 		expectedVersion *VersionedCRD
 	}{
 		"no versions": {
-			spec: &apiextensionsv1.CustomResourceDefinitionSpec{
-				Names: apiextensionsv1.CustomResourceDefinitionNames{
+			spec: &v1.CustomResourceDefinitionSpec{
+				Names: v1.CustomResourceDefinitionNames{
 					Kind: "TestKind",
 				},
-				Versions: []apiextensionsv1.CustomResourceDefinitionVersion{},
+				Versions: []v1.CustomResourceDefinitionVersion{},
 			},
 			version:         "v1",
 			expectedVersion: nil,
 		},
 		"empty version string, returns first version": {
-			spec: &apiextensionsv1.CustomResourceDefinitionSpec{
-				Names: apiextensionsv1.CustomResourceDefinitionNames{
+			spec: &v1.CustomResourceDefinitionSpec{
+				Names: v1.CustomResourceDefinitionNames{
 					Kind: "TestKind",
 				},
-				Versions: []apiextensionsv1.CustomResourceDefinitionVersion{
+				Versions: []v1.CustomResourceDefinitionVersion{
 					{Name: "v1"},
 					{Name: "v2"},
 				},
@@ -51,15 +51,15 @@ func TestSelectVersion(t *testing.T) {
 			version: "",
 			expectedVersion: &VersionedCRD{
 				Kind:    "TestKind",
-				Version: &apiextensionsv1.CustomResourceDefinitionVersion{Name: "v1"},
+				Version: &v1.CustomResourceDefinitionVersion{Name: "v1"},
 			},
 		},
 		"matching version found": {
-			spec: &apiextensionsv1.CustomResourceDefinitionSpec{
-				Names: apiextensionsv1.CustomResourceDefinitionNames{
+			spec: &v1.CustomResourceDefinitionSpec{
+				Names: v1.CustomResourceDefinitionNames{
 					Kind: "TestKind",
 				},
-				Versions: []apiextensionsv1.CustomResourceDefinitionVersion{
+				Versions: []v1.CustomResourceDefinitionVersion{
 					{Name: "v1"},
 					{Name: "v2"},
 				},
@@ -67,15 +67,15 @@ func TestSelectVersion(t *testing.T) {
 			version: "v2",
 			expectedVersion: &VersionedCRD{
 				Kind:    "TestKind",
-				Version: &apiextensionsv1.CustomResourceDefinitionVersion{Name: "v2"},
+				Version: &v1.CustomResourceDefinitionVersion{Name: "v2"},
 			},
 		},
 		"no matching version found": {
-			spec: &apiextensionsv1.CustomResourceDefinitionSpec{
-				Names: apiextensionsv1.CustomResourceDefinitionNames{
+			spec: &v1.CustomResourceDefinitionSpec{
+				Names: v1.CustomResourceDefinitionNames{
 					Kind: "TestKind",
 				},
-				Versions: []apiextensionsv1.CustomResourceDefinitionVersion{
+				Versions: []v1.CustomResourceDefinitionVersion{
 					{Name: "v1"},
 					{Name: "v2"},
 				},

@@ -23,6 +23,7 @@ import (
 	"io"
 	"strings"
 
+	"k8s.io/apiextensions-api/pkg/apis/apiextensions/v1"
 	"k8s.io/apiextensions-apiserver/pkg/apis/apiextensions"
 	apiextensionsv1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1"
 	apiextensionsv1beta1 "k8s.io/apiextensions-apiserver/pkg/apis/apiextensions/v1beta1"
@@ -39,7 +40,7 @@ var (
 // ParseCRD scans a YAML stream and returns the next CRD found.
 // If more than one CRD is present in the stream, calling again
 // on the same stream will return the next CRD found.
-func ParseCRD(scanner *bufio.Scanner) (*apiextensionsv1.CustomResourceDefinition, error) {
+func ParseCRD(scanner *bufio.Scanner) (*v1.CustomResourceDefinition, error) {
 	var buffer bytes.Buffer
 
 	for scanner.Scan() {
@@ -80,7 +81,7 @@ func ParseCRD(scanner *bufio.Scanner) (*apiextensionsv1.CustomResourceDefinition
 	return nil, io.EOF
 }
 
-func DecodeCRD(content []byte) (*apiextensionsv1.CustomResourceDefinition, error) {
+func DecodeCRD(content []byte) (*v1.CustomResourceDefinition, error) {
 	sch := runtime.NewScheme()
 	_ = scheme.AddToScheme(sch)
 	_ = apiextensions.AddToScheme(sch)
@@ -101,7 +102,7 @@ func DecodeCRD(content []byte) (*apiextensionsv1.CustomResourceDefinition, error
 		return nil, fmt.Errorf("unexpected kind %q: %w", kind, err)
 	}
 
-	crd := &apiextensionsv1.CustomResourceDefinition{}
+	crd := &v1.CustomResourceDefinition{}
 	err = sch.Convert(obj, crd, nil)
 	if err != nil {
 		return nil, fmt.Errorf("failed to convert CRD object: %w", err)
